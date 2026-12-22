@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Study Desk</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--navy)}.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#475569;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--blue)}
+.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 16px;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf1ff;color:var(--blue)}
+main{max-width:1160px;margin:30px auto;padding:0 22px}.hero{background:linear-gradient(120deg,#14213d,#1d4ed8);color:white;border-radius:22px;padding:42px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#bfdbfe;font-weight:800}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:12px 0}.hero p{color:#dbeafe;max-width:560px;line-height:1.7}.hero-art{display:grid;place-items:center;font-size:100px;opacity:.95}
+.search{margin-top:25px;display:flex;gap:10px;max-width:620px}.search input{flex:1;min-width:0;border:1px solid #dbe3ef;border-radius:11px;padding:14px 16px;font-size:15px;outline:none}
+section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tile,.resource{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;transition:.2s}.tile:hover,.resource:hover{transform:translateY(-3px);box-shadow:0 10px 25px #1720330c}.tile .emoji{font-size:27px}.tile h3{margin:13px 0 5px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.resource-top{display:flex;justify-content:space-between;align-items:center}.tag{background:#eff6ff;color:#1d4ed8;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}.resource h3{font-size:16px;margin:15px 0 7px}.resource p{font-size:13px;color:var(--muted);line-height:1.5}.resource-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:var(--muted)}
+.notice{background:#fff;border:1px dashed #cbd5e1;padding:17px;border-radius:13px;color:var(--muted);font-size:13px}
+footer{margin-top:50px;background:#111c33;color:#cbd5e1;padding:28px 22px;text-align:center;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0f172a88;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.panel{background:white;border-radius:16px;padding:24px;width:min(460px,100%)}.panel h2{margin-top:0}.panel input,.panel select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:7px 0 13px}.panel label{font-size:13px;font-weight:700}.panel-actions{display:flex;gap:9px;justify-content:flex-end}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.resources{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:560px){nav{display:none}.nav{padding:12px 16px}.hero{padding:27px 22px}.grid,.resources{grid-template-columns:1fr}main{padding:0 15px;margin-top:18px}.search{flex-direction:column}.section-head{align-items:start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand"><div class="logo">IT</div>IT Study Desk</div><nav><a href="#home">Home</a><a href="#materials">Study Materials</a><a href="#papers">Question Papers</a><a href="#about">About</a></nav><button class="btn" onclick="openAdmin()">Admin</button></div></header>
+<main id="home">
+<div class="hero"><div><div class="eyebrow">Your learning companion</div><h1>Learn smarter.<br>Prepare better.</h1><p>Find notes, study materials, previous question papers and useful resources for your IT and engineering subjects — all in one place.</p><div class="search"><input id="search" placeholder="Search subjects, notes or question papers..." oninput="render()"><button class="btn" onclick="render()">Search</button></div></div><div class="hero-art">📚</div></div>
+<section><div class="section-head"><div><h2>Explore categories</h2><p>Choose a section and get started with your preparation.</p></div></div><div class="grid">
+<div class="tile"><div class="emoji">📘</div><h3>Study Materials</h3><p>Unit-wise notes, explanations and important topics.</p></div>
+<div class="tile"><div class="emoji">📝</div><h3>Question Papers</h3><p>Previous papers and model examination papers.</p></div>
+<div class="tile"><div class="emoji">📖</div><h3>E-Books</h3><p>Reference books and learning resources.</p></div>
+<div class="tile"><div class="emoji">🎥</div><h3>Video Lectures</h3><p>Helpful video lessons for difficult concepts.</p></div>
+</div></section>
+<section id="materials"><div class="section-head"><div><h2>Latest resources</h2><p>Browse the available learning resources.</p></div><button class="btn secondary" onclick="openAdmin()">＋ Add resource</button></div><div class="resources" id="resources"></div></section>
+<section id="papers"><div class="section-head"><div><h2>Question paper corner</h2><p>Practice with exam-style questions and previous papers.</p></div></div><div class="notice">Question paper uploads will appear here when the administrator adds them.</div></section>
+<section id="about"><div class="section-head"><div><h2>About IT Study Desk</h2></div></div><div class="notice">A simple learning hub designed to help students find academic resources in one organized place. This starter version stores added resources in this browser only.</div></section>
+</main><footer>© <span id="year"></span> IT Study Desk · Learn, practice and grow.</footer>
+<div class="modal" id="modal"><div class="panel"><h2>Add a resource</h2><label>Resource title</label><input id="title" placeholder="e.g. Data Structures Unit 1 Notes"><label>Category</label><select id="category"><option>Study Materials</option><option>Question Papers</option><option>E-Books</option><option>Video Lectures</option></select><label>Resource URL</label><input id="url" placeholder="https://..."><div class="panel-actions"><button class="btn secondary" onclick="closeAdmin()">Cancel</button><button class="btn" onclick="addResource()">Save resource</button></div></div></div>
+<script>
+const initial=[
+{title:"Basic Electrical & Electronics – Unit 1",category:"Study Materials",url:"#",desc:"Introductory notes and important concepts."},
+{title:"Programming Fundamentals – Notes",category:"Study Materials",url:"#",desc:"Core programming concepts for beginners."},
+{title:"Mid Examination Model Paper",category:"Question Papers",url:"#",desc:"Practice paper for exam preparation."}
+];
+let items=JSON.parse(localStorage.getItem("itdesk-items")||"null")||initial;
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=items.filter(x=>(x.title+" "+x.category).toLowerCase().includes(q));document.getElementById("resources").innerHTML=list.length?list.map(x=>`<article class="resource"><div class="resource-top"><span class="tag">${x.category}</span><span>↗</span></div><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.desc||"Learning resource available for students.")}</p><div class="resource-foot"><span>IT Study Desk</span><a href="${safeUrl(x.url)}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:none">Open resource →</a></div></article>`).join(""):'<div class="notice">No matching resources found.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(u){try{let x=new URL(u,location.href);return ["http:","https:","file:"].includes(x.protocol)?x.href:"#"}catch{return "#"}}
+function openAdmin(){document.getElementById("modal").classList.add("open")}function closeAdmin(){document.getElementById("modal").classList.remove("open")}
+function addResource(){let title=document.getElementById("title").value.trim(),url=document.getElementById("url").value.trim(),category=document.getElementById("category").value;if(!title||!url){alert("Please enter a title and resource URL.");return}items.unshift({title,url,category,desc:"Added by administrator."});localStorage.setItem("itdesk-items",JSON.stringify(items));document.getElementById("title").value="";document.getElementById("url").value="";closeAdmin();render()}
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script></body></html>
